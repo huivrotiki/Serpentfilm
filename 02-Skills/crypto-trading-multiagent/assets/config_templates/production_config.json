@@ -1,0 +1,190 @@
+{
+  "system": {
+    "name": "Crypto Trading Multiagent System",
+    "version": "1.0.0",
+    "environment": "production",
+    "log_level": "INFO"
+  },
+  "trading": {
+    "account_balance": 100000.0,
+    "max_leverage": 10,
+    "risk_per_trade": 0.03,
+    "max_daily_loss": 0.05,
+    "max_weekly_loss": 0.10,
+    "max_monthly_loss": 0.15,
+    "max_position_size": 0.10,
+    "max_total_exposure": 0.80,
+    "max_correlated_exposure": 0.20
+  },
+  "target_assets": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "BNBUSDT",
+    "SOLUSDT",
+    "ADAUSDT",
+    "XRPUSDT",
+    "DOTUSDT",
+    "AVAXUSDT",
+    "MATICUSDT",
+    "LINKUSDT"
+  ],
+  "timeframes": {
+    "scalping": ["1m", "5m"],
+    "intraday": ["15m", "1h"],
+    "swing": ["4h", "1d"]
+  },
+  "technical_analysis": {
+    "indicators": {
+      "trend": ["sma_20", "sma_50", "ema_12", "ema_26"],
+      "momentum": ["rsi", "macd", "stochastic"],
+      "volume": ["volume_sma", "obv"],
+      "volatility": ["atr", "bollinger_bands", "vwap"]
+    },
+    "parameters": {
+      "rsi_period": 14,
+      "rsi_oversold": 30,
+      "rsi_overbought": 70,
+      "macd_fast": 12,
+      "macd_slow": 26,
+      "macd_signal": 9,
+      "atr_period": 14,
+      "atr_multiplier": 2.0,
+      "bb_period": 20,
+      "bb_std_dev": 2.0
+    }
+  },
+  "market_screener": {
+    "min_volume_24h": 100000000,
+    "min_price": 0.01,
+    "max_price_change_24h": 0.50,
+    "volatility_threshold": 0.20,
+    "liquidity_score_min": 0.7,
+    "update_interval": 60
+  },
+  "risk_management": {
+    "stop_loss_methods": ["atr", "support_resistance", "percentage"],
+    "default_stop_loss_pct": 0.02,
+    "atr_stop_multiplier": 2.0,
+    "take_profit_ratio": 2.0,
+    "scale_out_enabled": true,
+    "scale_out_levels": [0.5, 1.0],
+    "trailing_stop_enabled": true,
+    "trailing_stop_activation": 0.01,
+    "trailing_stop_distance": 0.015
+  },
+  "whale_monitoring": {
+    "min_transaction_amount": 1000000,
+    "monitored_exchanges": ["binance", "coinbase", "kraken"],
+    "alert_types": ["large_deposit", "large_withdrawal", "wallet_activity"],
+    "social_monitoring": {
+      "enabled": true,
+      "platforms": ["twitter", "telegram", "reddit"],
+      "influencers": [],
+      "keywords": ["btc", "eth", "crypto", "bitcoin", "ethereum"]
+    }
+  },
+  "news_sentiment": {
+    "enabled": true,
+    "sources": [
+      "coindesk",
+      "cointelegraph",
+      "reuters",
+      "bloomberg",
+      "cryptonews"
+    ],
+    "social_platforms": ["twitter", "reddit", "telegram"],
+    "sentiment_thresholds": {
+      "very_bearish": -0.7,
+      "bearish": -0.3,
+      "neutral": 0.0,
+      "bullish": 0.3,
+      "very_bullish": 0.7
+    },
+    "update_interval": 300
+  },
+  "signal_generation": {
+    "min_confidence_score": 0.6,
+    "signal_weights": {
+      "technical_analysis": 0.4,
+      "market_sentiment": 0.2,
+      "whale_activity": 0.2,
+      "volume_profile": 0.2
+    },
+    "confirmation_required": true,
+    "max_signals_per_minute": 5,
+    "signal_cooldown": 300
+  },
+  "execution": {
+    "execution_modes": ["signal", "semi_auto", "full_auto"],
+    "default_mode": "signal",
+    "order_types": ["MARKET", "LIMIT"],
+    "slippage_tolerance": 0.001,
+    "max_retry_attempts": 3,
+    "retry_delay": 1.0,
+    "emergency_stop": true,
+    "manual_override": true
+  },
+  "binance_api": {
+    "base_url": "https://fapi.binance.com",
+    "testnet_url": "https://testnet.binancefuture.com",
+    "timeout": 30,
+    "retry_attempts": 3,
+    "rate_limits": {
+      "requests_per_minute": 1200,
+      "orders_per_second": 10,
+      "orders_per_day": 200000
+    }
+  },
+  "database": {
+    "host": "localhost",
+    "port": 5432,
+    "name": "crypto_trading",
+    "user": "trading_user",
+    "password": "secure_password",
+    "pool_size": 10,
+    "max_overflow": 20,
+    "connection_timeout": 30
+  },
+  "redis": {
+    "host": "localhost",
+    "port": 6379,
+    "db": 0,
+    "password": "redis_password",
+    "max_connections": 10
+  },
+  "monitoring": {
+    "enabled": true,
+    "metrics_port": 9090,
+    "health_check_interval": 60,
+    "alert_channels": ["email", "slack", "telegram"],
+    "performance_metrics": {
+      "latency_threshold": 1000,
+      "error_rate_threshold": 0.01,
+      "success_rate_threshold": 0.95
+    }
+  },
+  "logging": {
+    "level": "INFO",
+    "format": "%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+    "file_path": "/var/log/crypto-trading/system.log",
+    "max_file_size": "100MB",
+    "backup_count": 5,
+    "console_output": true
+  },
+  "security": {
+    "api_key_rotation_days": 90,
+    "session_timeout": 3600,
+    "max_concurrent_sessions": 5,
+    "ip_whitelist": [],
+    "encryption_enabled": true
+  },
+  "backtesting": {
+    "initial_capital": 100000,
+    "commission_rate": 0.0004,
+    "slippage_model": "percentage",
+    "slippage_value": 0.001,
+    "data_source": "binance",
+    "start_date": "2023-01-01",
+    "end_date": "2024-01-01"
+  }
+}

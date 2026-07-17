@@ -1,0 +1,28 @@
+{
+    "feature": "UI Testing & Responsiveness Fixes",
+    "branchName": "feature/ui-testing-fixes",
+    "stories": [
+        {
+            "id": "1",
+            "description": "Запуск тестирования (playwright / check_errors.cjs) и анализ логов/ошибок браузера.",
+            "files_to_include": [
+                "check_errors.cjs"
+            ],
+            "stop_condition": "Тестовый скрипт запущен, выводы проанализированы, ошибки устранены.",
+            "edge_cases": "Если нет локального сервера, поднять его.",
+            "passes": true
+        },
+        {
+            "id": "2",
+            "description": "Исправление проблем с UI и адаптивностью.",
+            "files_to_include": [
+                "styles.css",
+                "index.html",
+                "main.js"
+            ],
+            "stop_condition": "Код отформатирован, тесты и линтер проходят (ошибки CSS/HTML исправлены).",
+            "edge_cases": "",
+            "passes": true
+        }
+    ]
+}

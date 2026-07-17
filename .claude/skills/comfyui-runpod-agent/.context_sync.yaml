@@ -1,0 +1,25 @@
+# OpenClaw Context Sync Configuration
+# Auto-generated for knowledge base synchronization
+
+# Files to watch for changes (checked on every interaction)
+WATCH_FILES:
+  - /Users/work/AI-Workspace copy/openclaw-production-LAST-VERSION-CLAW/.env
+  - /Users/work/AI-Workspace copy/openclaw-production-LAST-VERSION-CLAW/QUICK_START_2.0.md
+  - /Users/work/AI-Workspace copy/openclaw-production-LAST-VERSION-CLAW/CLAUDE.md
+  - /Users/work/AI-Workspace copy/openclaw-production-LAST-VERSION-CLAW/DYNAMIC_AGENTS.md
+  - /Users/work/AI-Workspace copy/openclaw-production-LAST-VERSION-CLAW/DEPLOYMENT_PLAN_2.0.md
+
+# Skills to auto-load
+AUTO_LOAD_SKILLS:
+  - telegram-automation
+  - youtube-downloader
+  - comfyui-runpod-agent
+
+# Context refresh interval (in interactions)
+REFRESH_INTERVAL: 5
+
+# Last sync timestamp
+LAST_SYNC: ""
+
+# Knowledge base checksums (for change detection)
+FILE_CHECKSUMS: {}
