@@ -1,0 +1,14 @@
+{
+  "artistName": "TEST ARTIST",
+  "subtitle": "test",
+  "aboutHeading": "test",
+  "aboutText": "test",
+  "instagramUrl": "https://test.com",
+  "colors": {
+    "bg": "#111111",
+    "fg": "#ffffff",
+    "accent": "#aaaaaa",
+    "orb": "#cccccc"
+  },
+  "noise": 0.2
+}
