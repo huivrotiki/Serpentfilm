@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<!-- saved from url=(0037)http://localhost:8000/index_7_v9.html -->
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>cyberbabyangll</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="">
+  <div id="neon-bg"></div>
+  <div class="g-dark" id="gDark"></div>
+  <canvas id="neon-orb" class="neon-orb" width="500" height="500"></canvas>
+  <div class="g-grain"></div>
+  <div class="loader" id="loader"><span class="l-name">cyberbabyangll</span>
+    <div class="l-bar">
+      <div class="l-fill"></div>
+    </div>
+  </div>
+  <div class="cur cur-d" id="cd"></div>
+  <div class="cur cur-r" id="cr"></div>
+
+  <!-- NAV — no admin button, clean for visitors -->
+  <nav id="mainNav">
+    <a href="#" class="n-logo" id="nLogo">cyberbabyangll</a>
+    <ul class="n-r">
+      <li><a href="#works">Works</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <h1 id="hT">cyberbabyangll</h1>
+    <p class="sub" id="hS">drawings · paintings · visions</p>
+    <span class="scroll-label">scroll</span>
+    <div class="hero-line"></div>
+  </section>
+
+  <div class="series-bar" id="seriesBar">
+    <button class="sb-btn active" data-series="all">ALL</button>
+    <button class="sb-btn" data-series="lichthaus-2024">LICHTHAUS 2024</button>
+    <button class="sb-btn" data-series="digital-visions">DIGITAL VISIONS</button>
+    <button class="sb-btn" data-series="early-works">EARLY WORKS</button>
+  </div>
+
+  <section class="hgallery" id="works">
+    <div class="h-track" id="hTrack"></div>
+  </section>
+
+  <div class="vgrid" id="vGrid"></div>
+
+  <div class="viewer" id="viewer">
+    <button class="v-ui v-x" id="vX">Close</button>
+    <button class="v-ui v-arr v-prv" id="vP">←</button>
+    <button class="v-ui v-arr v-nxt" id="vN">→</button>
+    <div class="v-stage" id="vS"></div>
+    <div class="v-ui v-bot">
+      <div class="vt" id="vT"></div>
+      <div class="vc" id="vC"></div>
+    </div>
+  </div>
+
+  <section class="about rv vis" id="about">
+    <h2 id="aH">between the seen<br>and the felt</h2>
+    <div class="divider"></div>
+    <p id="aT">Dark romanticism rendered through graphite, ink, and oil. Each piece explores the liminal spaces between
+      body and spirit, presence and absence, beauty and decay.</p>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="rv vis"><a href="https://instagram.com/cyberbabyangll" target="_blank" rel="noopener" id="cL">Instagram
+        →</a></div>
+  </section>
+
+  <footer><span id="ftC">© cyberbabyangll 2025</span></footer>
+
+  <!-- ADMIN — hidden, no link on page -->
+  <div class="adm" id="adm">
+    <div class="adm-in">
+      <div class="adm-top">
+        <h2>Admin Panel</h2><button class="adm-cls" id="admX">Close</button>
+      </div>
+      <div class="adm-s">
+        <div class="adm-s-t">Site Settings</div>
+        <div class="af"><label for="sN">Artist Name</label><input id="sN" value="cyberbabyangll"></div>
+        <div class="af"><label for="sS">Subtitle</label><input id="sS" value="drawings · paintings · visions"></div>
+        <div class="af"><label for="sAH">About Heading</label><input id="sAH" value="between the seen and the felt">
+        </div>
+        <div class="af"><label for="sAT">About Text</label><textarea
+            id="sAT">Dark romanticism rendered through graphite, ink, and oil. Each piece explores the liminal spaces between body and spirit, presence and absence, beauty and decay.</textarea>
+        </div>
+        <div class="af"><label for="sI">Instagram URL</label><input id="sI"
+            value="https://instagram.com/cyberbabyangll"></div>
+        <div class="acr">
+          <div class="aci"><label class="adm-lbl" for="cB">Background</label>
+            <div class="acp"><input type="color" id="cB" value="#060606"><input type="text" id="cBt" value="#060606"
+                aria-label="Background Color Hex">
+            </div>
+          </div>
+          <div class="aci"><label class="adm-lbl" for="cF">Text</label>
+            <div class="acp"><input type="color" id="cF" value="#ded8d0"><input type="text" id="cFt" value="#ded8d0"
+                aria-label="Text Color Hex">
+            </div>
+          </div>
+          <div class="aci"><label class="adm-lbl" for="cA">Accent</label>
+            <div class="acp"><input type="color" id="cA" value="#c4b5a4"><input type="text" id="cAt" value="#c4b5a4"
+                aria-label="Accent Color Hex">
+            </div>
+          </div>
+          <div class="aci"><label class="adm-lbl" for="cO">Orb Color</label>
+            <div class="acp"><input type="color" id="cO" value="#e8e4df"><input type="text" id="cOt" value="#e8e4df"
+                aria-label="Orb Color Hex">
+            </div>
+          </div>
+          <div class="aci"><label class="adm-lbl" for="cN">Noise Lvl</label>
+            <div class="acp"><input type="range" id="cN" min="0" max="0.5" step="0.01" value="0.18"><span id="cNt"
+                class="adm-span">0.18</span>
+            </div>
+          </div>
+        </div>
+        <div class="adm-save-wrap"><button class="btn btn-s" id="sSv">Save Settings</button></div>
+      </div>
+      <div class="adm-s">
+        <div class="adm-s-t">Manage Works</div>
+        <div class="awg" id="awG"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="emb" id="emB">
+    <div class="ebox">
+      <h3>Edit Work</h3>
+      <button class="adm-cls" id="eC" title="Close">Close</button>
+      <div class="ema">
+        <input class="em-i em-idx" id="eI" title="Index" aria-label="Work Index">
+        <input class="em-i em-ttl" id="eT" title="Title" aria-label="Work Title">
+        <select class="em-i em-sel" id="eSr" title="Series" aria-label="Work Series">
+          <option value="">— no series —</option>
+          <option value="lichthaus-2024">LICHTHAUS 2024</option>
+          <option value="digital-visions">DIGITAL VISIONS</option>
+          <option value="early-works">EARLY WORKS</option>
+        </select>
+        <button class="btn btn-s" id="eS" title="Save">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="main.js"></script>
+</body>
+
+</html>
