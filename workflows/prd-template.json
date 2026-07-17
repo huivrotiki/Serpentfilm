@@ -1,0 +1,28 @@
+{
+  "feature": "Feature Name",
+  "branchName": "feature/feature-name",
+  "stories": [
+    {
+      "id": "1",
+      "description": "Описание первой задачи — что нужно реализовать.",
+      "files_to_include": [
+        "path/to/relevant/file.ts",
+        "path/to/migrations/"
+      ],
+      "stop_condition": "Условие завершения: что должно быть сделано, чтобы задача считалась выполненной.",
+      "edge_cases": "Граничные случаи: что нужно обработать отдельно.",
+      "passes": false
+    },
+    {
+      "id": "2",
+      "description": "Описание второй задачи.",
+      "files_to_include": [
+        "src/components/ComponentName.tsx",
+        "src/utils/helperUtils.ts"
+      ],
+      "stop_condition": "Компонент рендерится без ошибок TypeScript и unit-тесты для всех состояний проходят.",
+      "edge_cases": "URL изображения может быть недоступен (404).",
+      "passes": false
+    }
+  ]
+}
