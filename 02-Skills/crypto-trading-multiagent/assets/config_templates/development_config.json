@@ -1,0 +1,184 @@
+{
+  "system": {
+    "name": "Crypto Trading Multiagent System",
+    "version": "1.0.0",
+    "environment": "development",
+    "log_level": "DEBUG"
+  },
+  "trading": {
+    "account_balance": 10000.0,
+    "max_leverage": 5,
+    "risk_per_trade": 0.01,
+    "max_daily_loss": 0.02,
+    "max_weekly_loss": 0.05,
+    "max_monthly_loss": 0.10,
+    "max_position_size": 0.05,
+    "max_total_exposure": 0.50,
+    "max_correlated_exposure": 0.15
+  },
+  "target_assets": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "BNBUSDT"
+  ],
+  "timeframes": {
+    "scalping": ["1m"],
+    "intraday": ["5m", "15m"],
+    "swing": ["1h", "4h"]
+  },
+  "technical_analysis": {
+    "indicators": {
+      "trend": ["sma_20", "ema_12"],
+      "momentum": ["rsi", "macd"],
+      "volume": ["volume_sma"],
+      "volatility": ["atr", "bollinger_bands"]
+    },
+    "parameters": {
+      "rsi_period": 14,
+      "rsi_oversold": 30,
+      "rsi_overbought": 70,
+      "macd_fast": 12,
+      "macd_slow": 26,
+      "macd_signal": 9,
+      "atr_period": 14,
+      "atr_multiplier": 1.5,
+      "bb_period": 20,
+      "bb_std_dev": 2.0
+    }
+  },
+  "market_screener": {
+    "min_volume_24h": 10000000,
+    "min_price": 0.01,
+    "max_price_change_24h": 0.30,
+    "volatility_threshold": 0.15,
+    "liquidity_score_min": 0.5,
+    "update_interval": 120
+  },
+  "risk_management": {
+    "stop_loss_methods": ["percentage"],
+    "default_stop_loss_pct": 0.015,
+    "atr_stop_multiplier": 1.5,
+    "take_profit_ratio": 1.5,
+    "scale_out_enabled": false,
+    "trailing_stop_enabled": false,
+    "trailing_stop_activation": 0.01,
+    "trailing_stop_distance": 0.02
+  },
+  "whale_monitoring": {
+    "min_transaction_amount": 100000,
+    "monitored_exchanges": ["binance"],
+    "alert_types": ["large_deposit"],
+    "social_monitoring": {
+      "enabled": false,
+      "platforms": [],
+      "influencers": [],
+      "keywords": []
+    }
+  },
+  "news_sentiment": {
+    "enabled": false,
+    "sources": [],
+    "social_platforms": [],
+    "sentiment_thresholds": {
+      "very_bearish": -0.7,
+      "bearish": -0.3,
+      "neutral": 0.0,
+      "bullish": 0.3,
+      "very_bullish": 0.7
+    },
+    "update_interval": 600
+  },
+  "signal_generation": {
+    "min_confidence_score": 0.7,
+    "signal_weights": {
+      "technical_analysis": 0.6,
+      "market_sentiment": 0.1,
+      "whale_activity": 0.1,
+      "volume_profile": 0.2
+    },
+    "confirmation_required": true,
+    "max_signals_per_minute": 2,
+    "signal_cooldown": 600
+  },
+  "execution": {
+    "execution_modes": ["signal"],
+    "default_mode": "signal",
+    "order_types": ["MARKET"],
+    "slippage_tolerance": 0.002,
+    "max_retry_attempts": 2,
+    "retry_delay": 2.0,
+    "emergency_stop": true,
+    "manual_override": true
+  },
+  "binance_api": {
+    "base_url": "https://testnet.binancefuture.com",
+    "testnet_url": "https://testnet.binancefuture.com",
+    "timeout": 60,
+    "retry_attempts": 5,
+    "rate_limits": {
+      "requests_per_minute": 600,
+      "orders_per_second": 5,
+      "orders_per_day": 10000
+    }
+  },
+  "database": {
+    "host": "localhost",
+    "port": 5432,
+    "name": "crypto_trading_dev",
+    "user": "dev_user",
+    "password": "dev_password",
+    "pool_size": 5,
+    "max_overflow": 10,
+    "connection_timeout": 60
+  },
+  "redis": {
+    "host": "localhost",
+    "port": 6379,
+    "db": 1,
+    "password": "dev_redis_password",
+    "max_connections": 5
+  },
+  "monitoring": {
+    "enabled": true,
+    "metrics_port": 9091,
+    "health_check_interval": 120,
+    "alert_channels": ["console"],
+    "performance_metrics": {
+      "latency_threshold": 2000,
+      "error_rate_threshold": 0.02,
+      "success_rate_threshold": 0.90
+    }
+  },
+  "logging": {
+    "level": "DEBUG",
+    "format": "%(asctime)s - %(name)s - %(levelname)s - %(funcName)s:%(lineno)d - %(message)s",
+    "file_path": "./logs/dev_system.log",
+    "max_file_size": "50MB",
+    "backup_count": 3,
+    "console_output": true
+  },
+  "security": {
+    "api_key_rotation_days": 30,
+    "session_timeout": 1800,
+    "max_concurrent_sessions": 3,
+    "ip_whitelist": ["127.0.0.1", "::1"],
+    "encryption_enabled": false
+  },
+  "backtesting": {
+    "initial_capital": 10000,
+    "commission_rate": 0.0004,
+    "slippage_model": "percentage",
+    "slippage_value": 0.002,
+    "data_source": "testnet",
+    "start_date": "2024-01-01",
+    "end_date": "2024-02-01"
+  },
+  "development": {
+    "mock_trading": true,
+    "paper_trading": true,
+    "signal_only_mode": true,
+    "debug_mode": true,
+    "verbose_logging": true,
+    "simulation_speed": 10
+  }
+}

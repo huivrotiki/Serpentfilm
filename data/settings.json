@@ -1,0 +1,16 @@
+{
+  "artistName": "cyberbabyangll",
+  "subtitle": "drawings · paintings · visions",
+  "aboutHeading": "between the seen\nand the felt",
+  "aboutText": "Dark romanticism rendered through graphite, ink, and oil. Each piece explores the liminal spaces between body and spirit, presence and absence, beauty and decay.",
+  "instagramUrl": "https://instagram.com/cyberbabyangll",
+  "colors": {
+    "bg": "#060606",
+    "fg": "#e8e4df",
+    "accent": "#c4b5a4",
+    "orb": "#e8e4df",
+    "titleColor": "#ffffff",
+    "subtitleColor": "#cccccc"
+  },
+  "noise": 0.18
+}
